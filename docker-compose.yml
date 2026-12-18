@@ -57,6 +57,7 @@ services:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ./certs:/etc/nginx/certs:ro
       - ./auth/.htpasswd:/etc/nginx/.htpasswd:ro
+      - /var/www/letsencrypt:/var/www/letsencrypt:ro
     networks:
       - app-net
     cap_drop:

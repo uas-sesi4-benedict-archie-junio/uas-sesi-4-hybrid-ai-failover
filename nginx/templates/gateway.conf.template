@@ -13,10 +13,18 @@ upstream dashboard_backend {
 
 server {
     listen 8080;
-    add_header X-UAS-Group "${UAS_GROUP_HEADER}" always;
     server_name _;
 
-    return 301 https://$host$request_uri;
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+
+    location / {
+        add_header X-UAS-Group "${UAS_GROUP_HEADER}" always;
+        return 301 https://$host$request_uri;
+    }
 }
 
 server {
